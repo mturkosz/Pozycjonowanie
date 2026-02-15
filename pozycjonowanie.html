@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="PL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Michał Turkosz">
+    <title>Pozycjonowanie w CSS</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+        html {
+            scroll-behavior: smooth;
+            color-scheme: dark;
+        }
+        #uklad{
+            width: 100%; 
+            margin: 0 auto;
+            background: rgb(100, 100, 100);
+        }
+        header{
+            margin: 0;
+            background: rgb(41, 41, 41);
+            border-bottom: 2px solid black;
+            text-align: center;
+        }
+        h1{
+            margin: 0;
+            padding: 10px;
+            font-size: 4.5vh;
+        }
+        nav{
+            background: rgb(78, 78, 78);
+            position: sticky;
+            top: 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        nav ul{
+            margin: 0px;
+            padding: 0px;
+            list-style: none;
+            border-bottom: 2px solid black;
+        }
+        nav ul li{
+            display: inline;
+            font-size: 2.5vh;
+        }
+        nav a{
+            color: white;
+            display: inline-block;
+            border: 2px solid black;
+            width: 13%;
+            margin: 15px;
+            padding: 5px 15px 5px 15px;
+            background-color: rgb(58, 58, 58);
+            text-decoration: none;
+            text-align: center;
+        }
+        a:hover{
+            color: white;
+            background-color: rgb(51, 51, 51);
+        }
+        a:active{
+            color:white;
+            background-color: rgb(37, 37, 37);
+        }
+        main{
+            margin: 20px;
+        }
+        .sekcja{
+            padding: 15px;
+            font-size: 2vh;
+            scroll-margin-top: 80px;
+        }
+        h2{
+            font-size: 3.5vh;
+        }
+    </style>
+</head>
+<body>
+    <div id = "uklad">
+        <header>
+            <h1>Pozycjonowanie w CSS</h1>
+        </header>
+        <nav>
+            <ul>
+                <li><a href = "#wprowadzenie">Wprowadzenie</a></li>
+                <li><a href = "#static">Static</a></li>
+                <li><a href = "#relative">Relative</a></li>
+                <li><a href = "#absolute">Absolute</a></li>
+                <li><a href = "#fixed">Fixed</a></li>
+                <li><a href = "#sticky">Sticky</a></li>
+            </ul>
+        </nav>
+        <main>
+           <div class = "sekcja" id="wprowadzenie">
+                <h2>Wprowadzenie</h2>
+                <p>
+                    Pozycjonowanie w CSS to mechanizm pozwalający określić położenie elementów na stronie internetowej. 
+                    Dzięki niemu możemy decydować, czy element ma znajdować się w naturalnym układzie dokumentu, 
+                    zostać przesunięty względem swojej pierwotnej pozycji, czy też zostać całkowicie wyjęty z normalnego przepływu strony.
+                </p>
+
+                <p>
+                    Za pozycjonowanie odpowiada właściwość <strong>position</strong>, która może przyjmować pięć wartości:
+                </p>
+
+                <ul>
+                    <li><strong>static</strong> – domyślne ustawienie elementu,</li>
+                    <li><strong>relative</strong> – pozycjonowanie względem własnej pozycji,</li>
+                    <li><strong>absolute</strong> – pozycjonowanie względem najbliższego przodka z określonym position,</li>
+                    <li><strong>fixed</strong> – pozycjonowanie względem okna przeglądarki,</li>
+                    <li><strong>sticky</strong> – element zachowuje się jak relative, ale może „przykleić się” podczas przewijania.</li>
+                </ul>
+
+                <p>
+                    W kolejnych sekcjach omówione zostanie działanie każdej z tych wartości wraz z przykładami zastosowania.
+                </p>
+            </div>
+
+            <div class = "sekcja" id="static">
+                <h2>Static</h2>
+
+                <p>
+                    Wartość <strong>static</strong> jest domyślnym ustawieniem właściwości 
+                    <strong>position</strong>. Każdy element HTML posiada ją automatycznie,
+                    jeśli nie zostanie określona inna wartość.
+                </p>
+
+                <p>
+                    Element z ustawieniem static znajduje się w naturalnym przepływie dokumentu. 
+                    Oznacza to, że układa się jeden pod drugim zgodnie z kolejnością w kodzie HTML.
+                </p>
+
+                <p>
+                    W przypadku tej wartości właściwości takie jak 
+                    <strong>top</strong>, <strong>left</strong>, 
+                    <strong>right</strong> oraz <strong>bottom</strong> 
+                    nie mają żadnego działania.
+                </p>
+
+                <p>
+                    W takim elemencie wysokość jest ustalana według zawartości.
+                    Element ten ma także dostępną całą szerokość (całą stronę).
+                    Ma on też wpływ na inne elementy na stronie.
+                </p>
+
+            </div>
+
+            <div class="sekcja" id="relative">
+                <h2>Relative</h2>
+
+                <p>
+                    Wartość <strong>relative</strong> pozwala przesunąć element 
+                    względem jego pierwotnej pozycji w dokumencie.
+                    Element nadal pozostaje w normalnym przepływie strony.
+                </p>
+
+                <p>
+                    Oznacza to, że jego miejsce w układzie jest zachowane, 
+                    nawet jeśli wizualnie zostanie przesunięty przy użyciu 
+                    właściwości takich jak <strong>top</strong> czy <strong>left</strong>.
+                </p>
+
+                <p>
+                    W elemencie z właściwością <strong>position: relative</strong> wysokość jest ustalana według zawartości.
+                    Taki element ma także dostępną całą szerokość strony.
+                    Wpływa on na inne elementy na znajdujące się na stronie.
+                </p>
+            </div>
+
+            <div class="sekcja" id="absolute">
+                <h2>Absolute</h2>
+
+                <p>
+                    Wartość <strong>absolute</strong> powoduje wyjęcie elementu 
+                    z normalnego układu dokumentu. Nie zajmuje on już miejsca 
+                    w strukturze strony.
+                </p>
+
+                <p>
+                    Element pozycjonowany absolutnie ustawia się nad innymi elementami lub zupełnie inaczej.
+                </p>
+
+                <p>
+                    W przypadku tej wartości właściwości takie jak 
+                    <strong>top</strong>, <strong>left</strong>, 
+                    <strong>right</strong> oraz <strong>bottom</strong> 
+                    działają.
+                </p>
+
+                <p>
+                    W takim elemencie wysokość jest ustalana według zawartości.
+                    Element z tą właściwością ma dostępną całą szerokość strony.
+                    Nie wpływa on na inne elementy, które znajdują się na stronie.
+                </p>
+
+            </div>
+
+            <div class="sekcja" id="fixed">
+                <h2>Fixed</h2>
+
+                <p>
+                    Element z ustawieniem <strong>fixed</strong> 
+                    jest wyjęty z normalnego przepływu dokumentu
+                    i pozycjonowany względem okna przeglądarki.
+                </p>
+
+                <p>
+                    Oznacza to, że jego pozycja nie zmienia się 
+                    podczas przewijania strony.
+                </p>
+
+                <p>
+                    Wartość ta jest często wykorzystywana do tworzenia 
+                    przyklejonych menu, przycisków „Powrót na górę” 
+                    lub stałych pasków nawigacyjnych.
+                </p>
+
+                <p>
+                    W elemencie z właściwością <strong>position: fixed</strong> wysokość jest ustalana według zawartości.
+                    Element posiadający taką właściwość ma dostępną całą szerokość.
+                    Nie ma wpływu na inne elementy znajdujące się na stronie.
+                </p>
+
+            </div>
+
+            <div class="sekcja" id="sticky">
+                <h2>Sticky</h2>
+
+                <p>
+                    Wartość <strong>sticky</strong> łączy cechy 
+                    position: relative oraz position: fixed.
+                </p>
+
+                <p>
+                    Element zachowuje się jak relative do momentu,
+                    aż podczas przewijania osiągnie określoną pozycję
+                    (np. top: 0). Wtedy „przykleja się” do wskazanego miejsca.
+                </p>
+
+                <p>
+                    Sticky jest często stosowane w nagłówkach sekcji,
+                    menu (tak jak na tej stronie) lub tabelach.
+                </p>
+            </div>
+        </main>
+    </div>
+    
+</body>
+</html>
